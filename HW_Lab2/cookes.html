@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>3. شرح Cookies</title>
+  <style>
+    body { font-family: Tahoma, sans-serif; max-width: 540px; margin: 40px auto; background: #f4f6f8; padding: 20px; }
+    .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    select, input, button { padding: 10px; font-size: 15px; margin: 5px 0; border-radius: 6px; border: 1px solid #ccc; }
+    button { background: #6a4c93; color: #fff; border: none; cursor: pointer; }
+    button.danger { background: #c1121f; }
+    pre { background: #1d1e22; color: #a8ff60; padding: 12px; border-radius: 6px; overflow-x: auto; direction: ltr; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+      <a href="index.html" style="color: #6a4c93; text-decoration: none; font-size: 14px; font-weight: bold;">← العودة إلى المحاضرة النظرية</a>
+    </div>
+    <h2>تطبيق Cookies: تفضيلات المستخدم بعمر زمني</h2>
+    <p>سيتم حفظ الكوكي لمدة <strong> ثانية</strong> فقط لتجربة انتهاء الصلاحية أمام الطلاب.</p>
+
+    <input type="text" id="username" placeholder="اسم المستخدم" />
+    <select id="themeSelect">
+      <option value="light">الوضع النهاري (Light)</option>
+      <option value="dark">الوضع الليلي (Dark)</option>
+    </select>
+    <br>
+    <button onclick="savePreferences()">حفظ الكوكيز (... ثانية)</button>
+    <button onclick="showCookies()">تحديث العرض</button>
+    <button class="danger" onclick="deleteCookies()">حذف الكوكيز فورًا</button>
+    <button onclick="cookieRiskDemo()">محاكاة خطر الكوكي</button>
+
+    <h4>محتوى document.cookie الحالي:</h4>
+    <pre id="cookieOutput">لا توجد كوكيز محفوظة</pre>
+  </div>
+
+  <script>
+    // دالة مساعدة لإنشاء كوكي مع مدة صلاحية بالثواني
+    function setCookie(name, value, maxAgeSeconds) {
+      document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; max-age=${maxAgeSeconds}; path=/`;
+    }
+
+    // دالة مساعدة لقراءة قيمة كوكي محدد  بالاسم
+    function getCookie(name) {
+      const cookies = document.cookie.split("; ");
+      for (let item of cookies) {
+        const [key, val] = item.split("=");
+        if (decodeURIComponent(key) === name) {
+          return decodeURIComponent(val);
+        }
+      }
+      return null;
+    }
+
+    // حفظ القيم وتطبيق الثيم
+    function savePreferences() {
+      const user = document.getElementById("username").value.trim() || "زائر";
+      const theme = document.getElementById("themeSelect").value;
+
+      setCookie("user_name", user, 30);   // ينتهي بعد 30 ثانية
+      setCookie("site_theme", theme, 30); // ينتهي بعد 30 ثانية
+
+      applyTheme();
+      showCookies();
+    }
+
+    // حذف الكوكي بتعيين max-age=0
+    function deleteCookies() {
+      setCookie("user_name", "", 90);
+      setCookie("site_theme", "", 90);
+      applyTheme();
+      showCookies();
+    }
+
+    // قراءة الكوكيز وتطبيق التنسيق
+function applyTheme() {
+  const theme = getCookie("site_theme");
+  if (theme === "dark") {
+    document.body.style.background = "#222831";
+  } else {
+    document.body.style.background = "#f4f6f8";
+  }
+}
+
+function showCookies() {
+  const output = document.getElementById("cookieOutput");
+  if (document.cookie !== "") {
+    output.textContent = document.cookie;
+  } else 
+  {
+    output.textContent = "لا توجد كوكيز (إما لم تُحفظ أو انتهت مدتها)";
+  }
+}
+
+function cookieRiskDemo() {
+  // قراءة الوقت الحالي ومقاس الشاشة وباقي معلومات التصفح الأساسية
+  const currentTime = new Date().toLocaleTimeString();
+  const screenSize = screen.width + "x" + screen.height;
+  const browserLang = navigator.language;
+  const pageUrl = window.location.href;
+
+  // تجميع المعلومات في نص واحد ليُحفظ داخل قيمة الكوكي
+  const infoValue =
+    "Time=" + currentTime +
+    " | Screen=" + screenSize +
+    " | Lang=" + browserLang +
+    " | URL=" + pageUrl;
+
+  setCookie("demo_track_info", infoValue, 30);
+
+  const output = document.getElementById("cookieOutput");
+
+  if (output !== null) {
+    output.textContent =
+      document.cookie + "\n\n" +
+      "- الوقت: " + currentTime + "\n" +
+      "- مقاس الشاشة: " + screenSize + "\n" +
+      "- لغة المتصفح: " + browserLang + "\n" +
+      "- الرابط الحالي: " + pageUrl + "\n" +
+      "- الرسالة: لا تقبل الكوكيز عشوائيًا في أي موقع؛ فالكوكي قد يُستغل في التتبع أو سرقة الجلسة إذا لم يُحمَ جيدًا.";
+  } else {
+    showCookies();
+  }
+}
+    cookieRiskDemo(); 
+    applyTheme();
+    showCookies();
+  </script>
+</body>
+</html>

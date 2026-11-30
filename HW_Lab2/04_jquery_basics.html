@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>4. شرح أساسيات jQuery: المحددات، الأحداث، الدوال والتأثيرات</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      max-width: 780px;
+      margin: 30px auto;
+      background: #f4f6f8;
+      padding: 20px;
+      color: #222;
+      line-height: 1.6;
+    }
+    h1 {
+      text-align: center;
+      color: #0769ad;
+      margin-bottom: 10px;
+    }
+    p.subtitle {
+      text-align: center;
+      color: #555;
+      margin-bottom: 25px;
+    }
+    .section {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-right: 5px solid #0769ad;
+    }
+    .section h3 {
+      margin-top: 0;
+      color: #0769ad;
+    }
+    button {
+      padding: 8px 14px;
+      font-size: 14px;
+      margin: 4px 2px;
+      border: none;
+      border-radius: 6px;
+      background: #0769ad;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover { background: #055288; }
+    button.secondary { background: #2a9d8f; }
+    button.danger { background: #c1121f; }
+    input[type="text"] {
+      padding: 8px 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: 240px;
+    }
+    .box {
+      margin-top: 12px;
+      padding: 15px;
+      background: #e9f2f9;
+      border: 1px dashed #0769ad;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .highlight {
+      background: #ffe066 !important;
+      color: #000 !important;
+      border: 2px solid #f59f00 !important;
+      transform: scale(1.02);
+    }
+    ul {
+      padding-right: 20px;
+    }
+    li {
+      background: #f1f3f5;
+      margin: 6px 0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    code {
+      background: #eee;
+      padding: 2px 6px;
+      border-radius: 4px;
+      direction: ltr;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div style="max-width: 780px; margin: 0 auto 15px auto; padding-bottom: 10px; border-bottom: 1px solid #d0d7de;">
+    <a href="index.html" style="color: #0769ad; text-decoration: none; font-size: 15px; font-weight: bold;">← العودة إلى المحاضرة النظرية</a>
+  </div>
+
+  <h1>تطبيق عملي: أساسيات مكتبة jQuery</h1>
+  <p class="subtitle">القاعدة الذهبية في jQuery: <code>$(selector).action()</code> — اختر العنصر ثم نفّذ عليه الحدث أو الدالة</p>
+
+  <!-- 1. المحددات والتلاعب بالمحتوى (Selectors & DOM Manipulation) -->
+  <div class="section">
+    <h3>1. المحددات وتغيير النصوص والتنسيق (<code>text</code>, <code>html</code>, <code>css</code>, <code>addClass</code>)</h3>
+    <p id="demoText">هذا نص تجريبي يمكن تغييره أو تنسيقه بسطر واحد في jQuery.</p>
+
+    <button id="btnChangeText">تغيير النص (.text)</button>
+    <button id="btnChangeHtml">إضافة وسم HTML (.html)</button>
+    <button id="btnToggleClass" class="secondary">تبديل التنسيق (.toggleClass)</button>
+    <button id="btnCss" class="danger">تغيير اللون مباشرة (.css)</button>
+  </div>
+
+  <!-- 2. التأثيرات والحركة (Effects & Animations) -->
+  <div class="section">
+    <h3>2. دوال التأثيرات البصرية (<code>hide</code>, <code>show</code>, <code>fadeToggle</code>, <code>slideToggle</code>)</h3>
+    <button id="btnHide">إخفاء (.hide)</button>
+    <button id="btnShow">إظهار (.show)</button>
+    <button id="btnFade" class="secondary">تلاشي (.fadeToggle)</button>
+    <button id="btnSlide" class="secondary">انزلاق (.slideToggle)</button>
+
+    <div id="effectBox" class="box">صندوق التأثيرات — راقب كيف يتفاعل مع دوال jQuery!</div>
+  </div>
+
+  <!-- 3. الأحداث التفاعلية (Events: keyup, focus, blur, click) -->
+  <div class="section">
+    <h3>3. الأحداث التفاعلية مع حقول الإدخال (<code>keyup</code>, <code>focus</code>, <code>blur</code>, <code>val</code>)</h3>
+    <input type="text" id="liveInput" placeholder="اكتب اسمك هنا..." />
+    <p>المعاينة الفورية: <strong id="livePreview">---</strong></p>
+  </div>
+
+  <!-- 4. إضافة وحذف العناصر ديناميكيًا (append, remove & Event Delegation) -->
+  <div class="section">
+    <h3>4. إضافة وحذف العناصر ديناميكيًا (<code>append</code>, <code>on</code>, <code>remove</code>)</h3>
+    <input type="text" id="studentItem" placeholder="أدخل اسم طالب جديد..." />
+    <button id="btnAddStudent">إضافة للقائمة (.append)</button>
+
+    <ul id="studentsList">
+      <li><span>أحمد علي</span> <button class="danger delete-btn">حذف</button></li>
+      <li><span>سارة محمد</span> <button class="danger delete-btn">حذف</button></li>
+    </ul>
+  </div>
+<!-- هنا نحتاج انترنت  -->
+  <!-- <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> -->
+   
+  <!-- 1. استدعاء مكتبة jQuery (محلياً لضمان العمل دائماً ودون الحاجة للإنترنت) -->
+  <script src="jquery-3.7.1.min.js"></script>
+  <!-- 2. استدعاء ملف أكواد jQuery الخاص بنا ثانيًا -->
+  <!-- <script src="04_jquery_basics.js"></script> -->
+
+
+  <script>
+    // الانتظار حتى يصبح مستند HTML جاهزًا بالكامل قبل تنفيذ الأكواد
+    $(document).ready(function () {
+      $("#btnChangeText").click(function () {
+        $("#demoText").text("تم تغيير النص بنجاح باستخدام دالة .text()!");
+      });
+
+      $("#btnChangeHtml").click(function () {
+        $("#demoText").html("تم إدراج <u>تنسيق HTML</u> و <strong>نص عريض</strong> باستخدام .html()!");
+      });
+
+      $("#btnToggleClass").click(function () {
+        $("#demoText").toggleClass("highlight");
+      });
+
+      $("#btnCss").click(function () {
+        $("#demoText").css({
+          "color": "#c1121f",
+          "font-size": "18px",
+          "font-weight": "bold"
+        });
+      });
+
+      // --- القسم الثاني: التأثيرات البصرية ---
+
+      // عند النقر على زر إخفاء الصندوق
+      $("#btnHide").click(function () {
+        $("#effectBox").hide(400);  // إخفاء effectBox تدريجيًا خلال 400 مللي ثانية
+      });
+
+      $("#btnShow").click(function () {
+        $("#effectBox").show(400); // إظهار effectBox تدريجيًا خلال 400 مللي ثانية
+      });
+
+      // عند النقر على زر التلاشي
+      $("#btnFade").click(function () {
+        $("#effectBox").fadeToggle(500); // تبديل إظهار وإخفاء effectBox بتأثير التلاشي خلال 500 مللي ثانية
+
+      });
+
+      // عند النقر على زر الانزلاق
+      $("#btnSlide").click(function () {
+        // تبديل إظهار وإخفاء effectBox بتأثير الانزلاق الرأسي خلال 500 مللي ثانية
+        $("#effectBox").slideToggle(500);
+      });
+
+      // --- القسم الثالث: الأحداث (Events) ---
+
+      // عند رفع الإصبع عن الزر أثناء الكتابة داخل حقل liveInput
+      $("#liveInput").on("keyup", function () {
+        let value = $(this).val(); // قراءة القيمة الحالية للحقل
+        if (value !== "") {
+          $("#livePreview").text(value);
+        } else {
+          // إذا كان الحقل فارغًا، نعرض الشرطات الافتراضية
+          $("#livePreview").text("---");
+        }
+      });
+
+      // عند التركيز على حقل الإدخال liveInput
+      $("#liveInput").focus(function () {
+        // تغيير لون خلفية الحقل إلى أصفر فاتح
+        $(this).css("background-color", "#fff9db");
+      });
+
+      // عند الخروج من التركيز عن حقل الإدخال liveInput
+      $("#liveInput").blur(function () {
+        // إعادة لون خلفية الحقل إلى الأبيض
+        $(this).css("background-color", "#ffffff");
+      });
+      // --- القسم الرابع: إضافة وحذف العناصر ---
+      $("#btnAddStudent").click(function () {
+        // قراءة اسم الطالب وإزالة المسافات الزائدة من البداية والنهاية
+        let name = $("#studentItem").val().trim();
+        if (name === "") {
+          return;
+        }
+        $("#studentsList").append(
+          "<li><span>" + name + "</span> <button class='danger delete-btn'>حذف</button></li>"
+        );
+        $("#studentItem").val("");
+      });
+      $("#studentsList").on("click", ".delete-btn", function () {
+        // الوصول إلى العنصر الأب (li) وإخفاؤه بالتلاشي ثم حذفه من الصفحة
+        $(this).parent().fadeOut(300, function () {
+          $(this).remove();
+        });
+      });
+
+    });
+
+
+  </script>
+</body>
+</html>
